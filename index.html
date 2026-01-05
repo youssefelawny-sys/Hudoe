@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hudoe - Live Beauty Shopping</title>
+  <meta name="description" content="Join thousands of beauty lovers discovering their next obsession through interactive live shopping sessions with expert hosts.">
+  <meta name="theme-color" content="#4e0e0e">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Hudoe - Live Beauty Shopping">
+  <meta property="og:description" content="Join thousands of beauty lovers discovering their next obsession through interactive live shopping sessions with expert hosts.">
+  <meta property="og:type" content="website">
+  <!-- Optionally add og:image when you have one:
+  <meta property="og:image" content="/path/to/social-image.jpg"> 
+  -->
+
+  <!-- Font: preconnect + stylesheet -->
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/the-seasons" rel="stylesheet">
+
+  <style>
+    /* Basic reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* Accessible visually-hidden utility */
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+
+    /* Base styles */
+    body {
+      font-family: 'The Seasons', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    header {
+      background: #fff;
+      padding: 1rem 5%;
+      box-shadow: 0 2px 15px rgba(78, 14, 14, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1400px;
+      margin: 0 auto;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #4e0e0e;
+      letter-spacing: -1px;
+    }
+
+    /* Desktop nav links */
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #333;
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: #4e0e0e;
+      outline: none;
+    }
+
+    /* Toggle button for mobile */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #4e0e0e;
+    }
+    .nav-toggle:focus {
+      outline: 3px solid rgba(78,14,14,0.18);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(78, 14, 14, 0.03) 0%, rgba(255, 255, 255, 1) 100%);
+      padding: 140px 5% 120px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 4.2rem;
+      margin-bottom: 1.5rem;
+      font-weight: 800;
+      color: #4e0e0e;
+      line-height: 1.2;
+      animation: fadeInUp 0.8s ease-out;
+    }
+    .hero .highlight {
+      background: linear-gradient(135deg, #4e0e0e 0%, #8b1a1a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      margin-bottom: 2.5rem;
+      color: #555;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+    .cta-button {
+      display: inline-block;
+      padding: 14px 36px;
+      background: #4e0e0e;
+      color: white;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+      box-shadow: 0 10px 30px rgba(78, 14, 14, 0.3);
+    }
+    .cta-button:hover,
+    .cta-button:focus {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(78, 14, 14, 0.4);
+      background: #6b1313;
+      outline: none;
+    }
+
+    /* Sections */
+    .features { padding: 80px 5%; background: #fff; }
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 2.5rem;
+      color: #4e0e0e;
+      font-weight: 700;
+    }
+
+    .features-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 5px 20px rgba(78, 14, 14, 0.06);
+      border: 1px solid rgba(78, 14, 14, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .feature-card:hover,
+    .feature-card:focus-within {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 34px rgba(78, 14, 14, 0.1);
+      border-color: rgba(78, 14, 14, 0.12);
+    }
+    .feature-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .feature-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; color: #4e0e0e; }
+    .feature-card p { color: #666; font-size: 0.98rem; line-height: 1.6; }
+
+    .how-it-works { padding: 80px 5%; background: linear-gradient(135deg, rgba(78, 14, 14, 0.02) 0%, rgba(255,255,255,1) 100%); }
+    .steps-container {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .step-card { text-align: center; padding: 1.25rem; }
+    .step-number {
+      width: 56px; height: 56px; background: #4e0e0e; color: #fff; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin: 0 auto 1rem; font-weight: 700;
+    }
+    .step-card h3 { color: #4e0e0e; font-size: 1rem; margin-bottom: 0.5rem; }
+    .step-card p { color: #666; font-size: 0.96rem; }
+
+    .testimonials { padding: 80px 5%; background: #fff; }
+    .testimonial-grid {
+      max-width: 1400px; margin: 0 auto;
+      display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .testimonial-card {
+      background: #fff; padding: 1.25rem; border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(78,14,14,0.06); border-left: 4px solid #4e0e0e;
+    }
+    .testimonial-text { font-style: italic; color: #555; margin-bottom: 1rem; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #4e0e0e 0%, #8b1a1a 100%);
+      color: #fff; display:flex; align-items:center; justify-content:center; font-weight:700;
+    }
+    .author-info h4 { color: #4e0e0e; font-size: 0.98rem; }
+    .author-info p { color: #888; font-size: 0.85rem; }
+
+    footer {
+      background: #4e0e0e; color: white; padding: 40px 5%; text-align: center;
+    }
+    .footer-content { max-width: 1400px; margin: 0 auto; }
+    .social-links { display:flex; gap: 1rem; justify-content:center; margin-bottom: 1rem; font-size: 1.25rem; }
+    .social-links a { color: white; display:inline-flex; align-items:center; justify-content:center; padding: 0.25rem; border-radius: 6px; }
+    .social-links a:focus { outline: 3px solid rgba(255,255,255,0.15); outline-offset: 3px; }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsiveness */
+    @media (max-width: 900px) {
+      .hero { padding: 90px 5% 80px; }
+      .hero h1 { font-size: 2.6rem; }
+      .nav-links { gap: 1rem; font-size: 0.98rem; }
+      .logo { font-size: 1.8rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle { display: inline-block; }
+      .nav-links { /* mobile menu initially hidden with [hidden] attribute */ display: block; position: absolute; top: 72px; right: 5%; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(78,14,14,0.08); padding: 0.75rem; min-width: 180px; z-index: 110; }
+      .nav-links li { margin: 0.5rem 0; }
+      .nav-links a { display: inline-block; padding: 0.25rem 0.5rem; }
+    }
+
+    /* Focus-visible for keyboard users */
+    :focus { outline: none; }
+    :focus-visible { outline: 3px solid rgba(78,14,14,0.18); outline-offset: 3px; border-radius: 6px; }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" role="navigation" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <div class="logo">hudoe</div>
+
+        <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">
+          <span aria-hidden="true">☰</span>
+          <span class="sr-only">Open menu</span>
+        </button>
+
+        <ul id="primaryNav" class="nav-links" hidden>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Shop Beauty Live,<br><span class="highlight">Love Every Moment</span></h1>
+      <p>Join thousands of beauty lovers discovering their next obsession through interactive live shopping sessions with expert hosts</p>
+      <a href="#how" class="cta-button">Join a Live Session</a>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="section-title">Why You'll Love Hudoe</h2>
+      <div class="features-container" role="list">
+        <article class="feature-card" role="listitem" aria-labelledby="f1">
+          <div class="feature-icon" aria-hidden="true">✨</div>
+          <h3 id="f1">Live Product Demos</h3>
+          <p>Watch beauty experts showcase products in real-time. See textures, colors, and application techniques before you buy.</p>
+        </article>
+
+        <article class="feature-card" role="listitem" aria-labelledby="f2">
+          <div class="feature-icon" aria-hidden="true">💬</div>
+          <h3 id="f2">Ask Anything, Instantly</h3>
+          <p>Got questions? Chat directly with hosts during live sessions and get personalized recommendations just for you.</p>
+        </article>
+
+        <article class="feature-card" role="listitem" aria-labelledby="f3">
+          <div class="feature-icon" aria-hidden="true">🎁</div>
+          <h3 id="f3">Exclusive Live Deals</h3>
+          <p>Score special discounts and limited-time offers available only during live sessions. First come, first served!</p>
+        </article>
+
+        <article class="feature-card" role="listitem" aria-labelledby="f4">
+          <div class="feature-icon" aria-hidden="true">👭</div>
+          <h3 id="f4">Community Vibes</h3>
+          <p>Shop alongside other beauty enthusiasts, share tips, and discover what's trending in the beauty world.</p>
+        </article>
+
+        <article class="feature-card" role="listitem" aria-labelledby="f5">
+          <div class="feature-icon" aria-hidden="true">🔔</div>
+          <h3 id="f5">Never Miss Out</h3>
+          <p>Get notified when your favorite brands go live. Set reminders for sessions featuring products you've been eyeing.</p>
+        </article>
+
+        <article class="feature-card" role="listitem" aria-labelledby="f6">
+          <div class="feature-icon" aria-hidden="true">🚚</div>
+          <h3 id="f6">Shop & Delivered</h3>
+          <p>One-click checkout during live sessions. Your beauty finds arrive at your door, fast and hassle-free.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="how-it-works" id="how" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="section-title">How It Works</h2>
+      <div class="steps-container">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Browse Live Sessions</h3>
+          <p>Discover upcoming beauty sessions featuring your favorite brands and trending products.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Join & Engage</h3>
+          <p>Hop into a live session, watch demos, ask questions, and chat with the community.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Shop Instantly</h3>
+          <p>Love what you see? Add to cart and checkout right from the live stream.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3>Glow Up!</h3>
+          <p>Receive your beauty haul and enjoy products chosen with confidence.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials" id="reviews" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading" class="section-title">What Our Beauty Lovers Say</h2>
+      <div class="testimonial-grid">
+        <aside class="testimonial-card" aria-label="Testimonial from Sarah M.">
+          <p class="testimonial-text">"I used to spend hours researching products online. Now I just tune into Hudoe sessions and see everything demonstrated live. Game changer!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" aria-hidden="true">S</div>
+            <div class="author-info">
+              <h4>Sarah M.</h4>
+              <p>Skincare Enthusiast</p>
+            </div>
+          </div>
+        </aside>
+
+        <aside class="testimonial-card" aria-label="Testimonial from Jessica L.">
+          <p class="testimonial-text">"The live demos are so helpful! I finally found the perfect foundation shade because I could see it on different skin tones during the session."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" aria-hidden="true">J</div>
+            <div class="author-info">
+              <h4>Jessica L.</h4>
+              <p>Makeup Lover</p>
+            </div>
+          </div>
+        </aside>
+
+        <aside class="testimonial-card" aria-label="Testimonial from Maya K.">
+          <p class="testimonial-text">"Shopping on Hudoe feels like hanging out with my girlfriends. Plus, the exclusive deals during live sessions are unbeatable!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" aria-hidden="true">M</div>
+            <div class="author-info">
+              <h4>Maya K.</h4>
+              <p>Beauty Blogger</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="social-links" role="navigation" aria-label="Social links">
+        <a href="#" aria-label="Instagram" title="Instagram">📷</a>
+        <a href="#" aria-label="TikTok" title="TikTok">🎵</a>
+        <a href="#" aria-label="YouTube" title="YouTube">📺</a>
+      </div>
+
+      <p style="font-size:1.05rem; margin-bottom:0.5rem;"><strong>hudoe</strong> - Where Beauty Comes Alive</p>
+      <p>hello@hudoe.com | <a href="#" style="color:inherit; text-decoration:underline;">Download our app</a></p>
+      <p style="margin-top:1rem; opacity:0.9;">&copy; 2026 Hudoe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('navToggle');
+      const nav = document.getElementById('primaryNav');
+
+      if (!btn || !nav) return;
+
+      function openMenu() {
+        btn.setAttribute('aria-expanded', 'true');
+        nav.hidden = false;
+        // update sr-only text
+        btn.querySelector('.sr-only')?.textContent && (btn.querySelector('.sr-only').textContent = 'Close menu');
+        // move focus to first link for keyboard users
+        const firstLink = nav.querySelector('a');
+        firstLink?.focus();
+      }
+
+      function closeMenu() {
+        btn.setAttribute('aria-expanded', 'false');
+        nav.hidden = true;
+        btn.querySelector('.sr-only')?.textContent && (btn.querySelector('.sr-only').textContent = 'Open menu');
+      }
+
+      btn.addEventListener('click', function () {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        if (expanded) closeMenu(); else openMenu();
+      });
+
+      // Close menu with Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+          closeMenu();
+          btn.focus();
+        }
+      });
+
+      // Close when clicking outside (mobile)
+      document.addEventListener('click', (e) => {
+        if (btn.getAttribute('aria-expanded') === 'true') {
+          const target = e.target;
+          if (!nav.contains(target) && !btn.contains(target)) {
+            closeMenu();
+          }
+        }
+      });
+
+      // Ensure nav state on resize (show inline nav on wider screens)
+      const mq = window.matchMedia('(min-width: 769px)');
+      function handleResize() {
+        if (mq.matches) {
+          nav.hidden = false;
+          btn.setAttribute('aria-expanded', 'false');
+          btn.querySelector('.sr-only')?.textContent && (btn.querySelector('.sr-only').textContent = 'Open menu');
+        } else {
+          nav.hidden = true;
+        }
+      }
+      handleResize();
+      mq.addEventListener ? mq.addEventListener('change', handleResize) : mq.addListener(handleResize);
+    })();
+  </script>
+</body>
+</html>
