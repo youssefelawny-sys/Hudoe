@@ -1,0 +1,8 @@
+# secrets
+.env
+outreach/.env
+# outreach runtime files (contain contact data / send history)
+outreach/send_log.csv
+outreach/outbox_preview.md
+outreach/*.csv.tmp
+__pycache__/

@@ -1,0 +1,6 @@
+id,company_name,segment,website,contact_name,contact_role,email,sample_brand_or_sku,observed_sfda_hook,status,sent_at,notes
+S1,Najd Glow Trading (SAMPLE),primary_distributor,example.com,Layla Example,Regulatory Affairs Manager,layla@example.com,SeoulDew K-beauty line,claims: calms acne and heals irritated skin,sample,,FICTIONAL sample row for preview only - never sent
+S2,Red Sea Derma Supply (SAMPLE),primary_distributor,example.com,Omar Example,Import Manager,omar@example.com,Alpine Lab serum range,ampoule: 7-day vitamin C ampoule kit,sample,,FICTIONAL sample row for preview only - never sent
+S3,Eastern Province Beauty Co (SAMPLE),primary_distributor,example.com,Sara Example,Supply Chain Manager,sara@example.com,Maison Verte,ghad: roughly 200 SKUs across 6 brands,sample,,FICTIONAL sample row for preview only - never sent
+S4,Oud & Bloom (SAMPLE),secondary_brand,example.com,Faisal Example,Founder,faisal@example.com,Oud & Bloom body mist,claims,sample,,FICTIONAL sample row for preview only - never sent
+S5,Clearpath SFDA Consulting (SAMPLE),channel_partner,example.com,,Managing Director,info@example.com,a K-beauty client portfolio,ghad,sample,,FICTIONAL sample row for preview only - never sent
