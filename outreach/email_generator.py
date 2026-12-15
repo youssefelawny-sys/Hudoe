@@ -1,20 +1,21 @@
 """Fern outreach email generator.
 
-Builds short, plain-text, English cold emails (the "Trojan Horse" free-teardown
-angle) from rows in leads.csv. No HTML, no tracking, no hype words.
+Builds short, plain-text, English cold emails (free label-check offer) from rows
+in leads.csv. No HTML, no tracking, no hype words. Written to be read in ten
+seconds on a phone and answered with one word.
 
 observed_sfda_hook format:  "<type>"  or  "<type>: <specific detail>"
-  type = claims   -> SFDA.CO/GSO 2528:2024 claim wording (detail = exact phrase seen, e.g. calms acne-prone skin)
-  type = ampoule  -> Jan 1 2027 syringe-packaging ban + Arabic/English ampoule/vial warnings
-  type = ghad     -> multi-SKU GHAD renewals / FASEH shipment readiness
+  type = claims   -> SFDA.CO/GSO 2528:2024 claim wording (detail = exact phrase seen on their product)
+  type = ampoule  -> Jan 1 2027 syringe-pack ban + Arabic/English ampoule/vial warnings
+  type = ghad     -> keeping GHAD listings and labels current across many SKUs
 """
 
 from __future__ import annotations
 
 import re
 
-BODY_MIN_WORDS = 90
-BODY_MAX_WORDS = 120
+BODY_MIN_WORDS = 50
+BODY_MAX_WORDS = 100
 NAME_PLACEHOLDER = "[My Name]"
 SIGNATURE = "Best,\n{name}\nFern — SFDA Cosmetics Compliance"
 
@@ -25,9 +26,8 @@ BANNED_WORDS = [
 ]
 
 OFFER = (
-    "I'm building Fern, a pre-shipment compliance tool for Saudi cosmetics importers, "
-    "and I'm validating it with free checks. I can send you a 1-page "
-    "Fern Pre-GHAD Risk Teardown on 3–5 of your live SKUs: {focus}. No pitch attached."
+    "I'm building Fern, a tool that checks cosmetics labels before they ship. "
+    "To test it, I'm doing free 1-page checks on 3–5 SKUs. No sales pitch."
 )
 
 
@@ -38,86 +38,67 @@ def _first_name(contact_name: str) -> str:
 
 def _parse_hook(raw: str) -> tuple[str, str]:
     raw = (raw or "").strip()
-    if ":" in raw:
-        kind, detail = raw.split(":", 1)
-    else:
-        kind, detail = raw, ""
+    kind, _, detail = raw.partition(":")
     kind = kind.strip().lower()
     if kind not in {"claims", "ampoule", "ghad"}:
         raise ValueError(f"observed_sfda_hook must start with claims|ampoule|ghad, got {raw!r}")
     return kind, detail.strip().strip('"').strip("'")
 
 
-def _intro(segment: str, company: str, brand: str) -> str:
+def _opener(segment: str, company: str, brand: str) -> str:
     if segment == "secondary_brand" or brand.lower().startswith(company.lower()):
-        return f"I came across the {brand} range in Saudi Arabia."
+        return f"I came across {brand} and like what you're building."
+    return f"I saw that {company} carries {brand} in Saudi Arabia."
+
+
+def _ask(brand: str) -> str:
+    return f'Want me to do one for {brand}? Just reply "yes" and I\'ll ask which SKUs.'
+
+
+def _claims(company: str, brand: str, detail: str, segment: str) -> tuple[str, str]:
+    if detail:
+        risk = (
+            f'One line on the listing, "{detail}", is the kind of wording SFDA\'s claims rule '
+            "(SFDA.CO/GSO 2528:2024) treats as medical, not cosmetic."
+        )
+    else:
+        risk = (
+            "SFDA's claims rule (SFDA.CO/GSO 2528:2024) is strict about words like "
+            '"treats", "heals" or "anti-inflammatory" on labels and listings.'
+        )
+    hit = "One such word can mean re-labelling." if segment == "secondary_brand" else "One such word can get a shipment held."
+    body = [f"{_opener(segment, company, brand)}", f"{risk} {hit}", OFFER, _ask(brand)]
+    return f"Quick question about {brand} labels", "\n\n".join(body)
+
+
+def _ampoule(company: str, brand: str, detail: str, segment: str) -> tuple[str, str]:
+    seen = f" I noticed the {detail} in your range." if detail else ""
+    risk = (
+        "From January 1, 2027, SFDA bans syringe-style cosmetic packs. Ampoules and vials "
+        'will need Arabic and English warnings like "do not inject" on the inner and outer pack.'
+    )
+    body = [f"{_opener(segment, company, brand)}{seen}", risk, OFFER, _ask(brand)]
+    return f"{brand} and the January 2027 SFDA packaging rule", "\n\n".join(body)
+
+
+def _ghad(company: str, brand: str, detail: str, segment: str) -> tuple[str, str]:
     if segment == "channel_partner":
-        return f"I know {company} handles SFDA work for cosmetics brands, including {brand}."
-    return f"I noticed {company} carries {brand} in Saudi Arabia."
-
-
-def _claims(company: str, brand: str, detail: str, segment: str = "") -> tuple[str, str]:
-    if detail:
-        seen = (
-            f'A phrase I saw on the {brand} listing, "{detail}", reads close to the '
-            "medical-claim wording that SFDA.CO/GSO 2528:2024 can treat as outside the cosmetic category."
-        )
-    else:
-        seen = (
-            "Skincare copy often drifts into medical-claim wording, such as \"treats\", "
-            "\"heals\" or \"anti-inflammatory\", which SFDA.CO/GSO 2528:2024 can treat as "
-            "outside the cosmetic category."
-        )
-    p1 = (
-        f"{_intro(segment, company, brand)} {seen} Phrases like that "
-        "often lead to held shipments and re-stickering."
-    )
-    focus = "claim wording, label text and restricted ingredients under SFDA.CO/GSO 1943:2024"
-    cta = "Would that be useful before your next shipment?"
-    subject = f"{brand} claim wording before your next KSA shipment"
-    return subject, "\n\n".join([p1, OFFER.format(focus=focus), cta])
-
-
-def _ampoule(company: str, brand: str, detail: str, segment: str = "") -> tuple[str, str]:
-    if detail:
-        lead_in = f"{company}'s {brand} range includes the {detail}, which stood out given the SFDA rules "
-    else:
-        lead_in = f"{brand} is known for ampoule formats, which matter more with the SFDA rules "
-    p1 = (
-        lead_in +
-        "starting January 1, 2027: syringe-style cosmetic packaging is banned, and ampoules "
-        "and vials need Arabic and English warnings such as \"for external use only\" and "
-        "\"do not inject\" on inner and outer packs. Stock in transit is where this bites."
-    )
-    focus = "packaging, warning labels and claim wording"
-    cta = "Want me to send it over before the deadline?"
-    subject = f"{brand} ampoules and the January 2027 SFDA rules"
-    return subject, "\n\n".join([p1, OFFER.format(focus=focus), cta])
-
-
-def _ghad(company: str, brand: str, detail: str, segment: str = "") -> tuple[str, str]:
+        body = [
+            f"I saw that {company} handles SFDA registration for cosmetics clients.",
+            "I'm building Fern, a tool that checks cosmetics labels, claims and GHAD details "
+            "before a shipment, so problems show up before SFDA finds them.",
+            "To test it, I'd like to run a free 1-page check on 3–5 SKUs from one of your "
+            "clients. No sales pitch, and the result is yours to share with them.",
+            'Open to trying it on one client? Just reply "yes".',
+        ]
+        return "Free label check for one of your cosmetics clients", "\n\n".join(body)
     scope = f" ({detail})" if detail else ""
-    if segment == "channel_partner":
-        p1 = (
-            f"Firms like {company} keep GHAD notifications, label versions and certificates "
-            f"aligned across many client SKUs{scope}, usually in spreadsheets and WhatsApp "
-            "threads. One outdated label or a missed renewal is often enough to hold a FASEH "
-            "shipment, and the client blames whoever touched it last."
-        )
-        offer = OFFER.replace("3–5 of your live SKUs", "3–5 live SKUs from one of your clients")
-        focus = "GHAD and label gaps, risky claims and missing certificates"
-        cta = "Would that be useful to test on one client?"
-        return "GHAD renewals across client portfolios", "\n\n".join([p1, offer.format(focus=focus), cta])
-    p1 = (
-        f"With {brand} and the rest of {company}'s portfolio in Saudi Arabia{scope}, keeping "
-        "GHAD notifications, label versions and certificates aligned across every SKU is "
-        "heavy spreadsheet work. One outdated label or a missed renewal is often enough to "
-        "hold a FASEH shipment."
+    risk = (
+        f"Keeping GHAD listings, labels and certificates up to date across many SKUs{scope} "
+        "is hard to do in spreadsheets. One old label can hold a shipment at FASEH."
     )
-    focus = "GHAD and label gaps, risky claims and missing certificates"
-    cta = "Would that help ahead of your next renewal cycle?"
-    subject = f"GHAD renewals across your {brand} SKUs"
-    return subject, "\n\n".join([p1, OFFER.format(focus=focus), cta])
+    body = [_opener(segment, company, brand), risk, OFFER, _ask(brand)]
+    return f"Quick question about {brand} in Saudi Arabia", "\n\n".join(body)
 
 
 BUILDERS = {"claims": _claims, "ampoule": _ampoule, "ghad": _ghad}
@@ -146,12 +127,12 @@ def generate(lead: dict, sender_name: str | None = None) -> dict:
     """Return {'subject', 'body', 'text', 'words', 'problems'} for one lead row."""
     company = lead["company_name"].strip()
     brand = (lead.get("sample_brand_or_sku") or "").strip() or company
-    kind, detail = _parse_hook(lead.get("observed_sfda_hook", ""))
     segment = (lead.get("segment") or "").strip().lower()
+    kind, detail = _parse_hook(lead.get("observed_sfda_hook", ""))
     subject, core = BUILDERS[kind](company, brand, detail, segment)
 
     first = _first_name(lead.get("contact_name", ""))
-    greeting = f"Hi {first}," if first else f"Hi {company} team,"
+    greeting = f"Hi {first}," if first else "Hi there,"
     body = f"{greeting}\n\n{core}"
     text = f"{body}\n\n{SIGNATURE.format(name=sender_name or NAME_PLACEHOLDER)}\n"
     return {
