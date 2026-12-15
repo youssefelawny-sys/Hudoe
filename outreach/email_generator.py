@@ -4,7 +4,7 @@ Builds short, plain-text, English cold emails (the "Trojan Horse" free-teardown
 angle) from rows in leads.csv. No HTML, no tracking, no hype words.
 
 observed_sfda_hook format:  "<type>"  or  "<type>: <specific detail>"
-  type = claims   -> GSO 2528:2024 claim wording (detail = exact phrase seen, e.g. calms acne-prone skin)
+  type = claims   -> SFDA.CO/GSO 2528:2024 claim wording (detail = exact phrase seen, e.g. calms acne-prone skin)
   type = ampoule  -> Jan 1 2027 syringe-packaging ban + Arabic/English ampoule/vial warnings
   type = ghad     -> multi-SKU GHAD renewals / FASEH shipment readiness
 """
@@ -25,8 +25,8 @@ BANNED_WORDS = [
 ]
 
 OFFER = (
-    "I'm building Fern, a pre-shipment compliance workspace for cosmetics importers "
-    "in Saudi Arabia, and I'm validating it with free checks. I can send you a 1-page "
+    "I'm building Fern, a pre-shipment compliance tool for Saudi cosmetics importers, "
+    "and I'm validating it with free checks. I can send you a 1-page "
     "Fern Pre-GHAD Risk Teardown on 3–5 of your live SKUs: {focus}. No pitch attached."
 )
 
@@ -60,30 +60,34 @@ def _claims(company: str, brand: str, detail: str, segment: str = "") -> tuple[s
     if detail:
         seen = (
             f'A phrase I saw on the {brand} listing, "{detail}", reads close to the '
-            "medical-claim wording SFDA is now flagging under GSO 2528:2024."
+            "medical-claim wording that SFDA.CO/GSO 2528:2024 can treat as outside the cosmetic category."
         )
     else:
         seen = (
-            f"Some of the {brand} copy uses wording close to the medical claims SFDA is "
-            'now flagging under GSO 2528:2024, such as "treats", "heals" or "anti-inflammatory".'
+            "Skincare copy often drifts into medical-claim wording, such as \"treats\", "
+            "\"heals\" or \"anti-inflammatory\", which SFDA.CO/GSO 2528:2024 can treat as "
+            "outside the cosmetic category."
         )
     p1 = (
         f"{_intro(segment, company, brand)} {seen} Phrases like that "
-        "are a common cause of held shipments and re-stickering at the port."
+        "often lead to held shipments and re-stickering."
     )
-    focus = "claim wording, label text and restricted ingredients under GSO 1943:2024"
+    focus = "claim wording, label text and restricted ingredients under SFDA.CO/GSO 1943:2024"
     cta = "Would that be useful before your next shipment?"
     subject = f"{brand} claim wording before your next KSA shipment"
     return subject, "\n\n".join([p1, OFFER.format(focus=focus), cta])
 
 
 def _ampoule(company: str, brand: str, detail: str, segment: str = "") -> tuple[str, str]:
-    item = f"the {detail}" if detail else "ampoules and vials"
+    if detail:
+        lead_in = f"{company}'s {brand} range includes the {detail}, which stood out given the SFDA rules "
+    else:
+        lead_in = f"{brand} is known for ampoule formats, which matter more with the SFDA rules "
     p1 = (
-        f"{company}'s {brand} range includes {item}, which stood out given the SFDA rules "
+        lead_in +
         "starting January 1, 2027: syringe-style cosmetic packaging is banned, and ampoules "
-        "and vials need Arabic and English warnings on inner and outer packs. Stock already "
-        "in transit is usually where this bites."
+        "and vials need Arabic and English warnings such as \"for external use only\" and "
+        "\"do not inject\" on inner and outer packs. Stock in transit is where this bites."
     )
     focus = "packaging, warning labels and claim wording"
     cta = "Want me to send it over before the deadline?"

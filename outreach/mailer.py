@@ -9,7 +9,7 @@ Usage:
 Guardrails:
   * hard cap of 15 sends per calendar day (counted from sent_at in leads.csv + send_log.csv)
   * random 60–120 s delay between sends
-  * skips status sent / replied / do_not_contact / bounced / sample, and rows without an email
+  * skips status sent / replied / do_not_contact / bounced / sample / research, and rows without an email
   * refuses to send if the signature still has the [My Name] placeholder or the email fails lint
   * writes status=sent and sent_at back to leads.csv after every successful send
 """
@@ -39,7 +39,7 @@ ENV_FILE = HERE / ".env"
 
 DAILY_CAP = 15
 DELAY_RANGE = (60, 120)
-SKIP_STATUSES = {"sent", "replied", "do_not_contact", "bounced", "sample"}
+SKIP_STATUSES = {"sent", "replied", "do_not_contact", "bounced", "sample", "research"}
 SMTP_HOST, SMTP_PORT = "smtp.gmail.com", 587
 
 
@@ -147,12 +147,13 @@ def dry_run(rows: list[dict], sender_name: str | None, include_samples: bool) ->
     shown = 0
     for r in rows:
         ok, why = eligible(r, approved_only=False)
-        is_sample = (r.get("status") or "").strip().lower() == "sample"
-        if not ok and not (include_samples and is_sample):
+        status = (r.get("status") or "").strip().lower()
+        if not ok and not (include_samples == "all" and status in {"sample", "research"}) \
+                and not (include_samples is True and status == "sample"):
             print(f"skip {r['id']} {r['company_name']}: {why}")
             continue
         e = generate(r, sender_name)
-        block = render(r, e, r["email"])
+        block = render(r, e, r["email"] or "(email needed)")
         print("\n" + block)
         parts.append(block)
         shown += 1
@@ -241,6 +242,7 @@ def main() -> None:
     mode.add_argument("--check-smtp", action="store_true", help="verify Gmail login, send nothing")
     p.add_argument("--approved-only", action="store_true", help="with --send: batch only status=approved rows")
     p.add_argument("--include-samples", action="store_true", help="with dry run: also preview status=sample rows")
+    p.add_argument("--preview-all", action="store_true", help="with dry run: also preview research and sample rows")
     p.add_argument("--name", help="sender first name for the signature (overrides SENDER_NAME)")
     a = p.parse_args()
 
@@ -254,7 +256,7 @@ def main() -> None:
     if a.send:
         send(fields, rows, sender_name, a.approved_only)
     else:
-        dry_run(rows, sender_name, a.include_samples)
+        dry_run(rows, sender_name, "all" if a.preview_all else a.include_samples)
 
 
 if __name__ == "__main__":
