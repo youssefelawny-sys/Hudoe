@@ -1,18 +1,18 @@
 # Fern follow-up templates (plain text, English)
 
-Send each as a reply in the same Gmail thread, so the subject line stays "Re: ...".
+Send each as a reply in the same Gmail thread, so the subject stays "Re: ...".
 Skip anyone who replied, bounced, or asked not to be contacted. Stop after Day 9.
 
 ---
 
-## Day 4 — gentle bump
+## Day 4 — short bump
 
 ```text
 Hi {first_name},
 
-Quick follow-up on my note about {brand}. The offer still stands: a free 1-page check of 3–5 of your live SKUs in Saudi Arabia that flags claim wording, label gaps and anything likely to hold a shipment. It takes me a day, and you don't need to send anything except the SKU names or links.
+Just checking you saw my note. The free 1-page label check for {brand} is still open.
 
-Should I go ahead?
+Reply "yes" and I'll ask which 3–5 SKUs to look at.
 
 Best,
 {my_name}
@@ -21,14 +21,14 @@ Fern — SFDA Cosmetics Compliance
 
 ---
 
-## Day 9 — close the loop
+## Day 9 — last note
 
 ```text
 Hi {first_name},
 
-I'll stop here so I don't crowd your inbox. If {company_name} has a GHAD renewal or a shipment coming up before the January 2027 packaging rules, I'm happy to run the free teardown on a few {brand} SKUs whenever it suits you.
+Last note from me. If a free label check on a few {brand} SKUs would help before the January 2027 SFDA packaging rule, reply any time.
 
-If someone else handles regulatory or import compliance, a name would help a lot.
+If someone else handles SFDA compliance at {company_name}, I'd be glad to have their name.
 
 Best,
 {my_name}

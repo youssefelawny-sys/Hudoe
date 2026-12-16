@@ -5,7 +5,7 @@ in leads.csv. No HTML, no tracking, no hype words. Written to be read in ten
 seconds on a phone and answered with one word.
 
 observed_sfda_hook format:  "<type>"  or  "<type>: <specific detail>"
-  type = claims   -> SFDA.CO/GSO 2528:2024 claim wording (detail = exact phrase seen on their product)
+  type = claims   -> GSO 2528:2024 claim wording (detail = exact phrase seen on their product)
   type = ampoule  -> Jan 1 2027 syringe-pack ban + Arabic/English ampoule/vial warnings
   type = ghad     -> keeping GHAD listings and labels current across many SKUs
 """
@@ -59,11 +59,11 @@ def _claims(company: str, brand: str, detail: str, segment: str) -> tuple[str, s
     if detail:
         risk = (
             f'One line on the listing, "{detail}", is the kind of wording SFDA\'s claims rule '
-            "(SFDA.CO/GSO 2528:2024) treats as medical, not cosmetic."
+            "(GSO 2528:2024) treats as medical, not cosmetic."
         )
     else:
         risk = (
-            "SFDA's claims rule (SFDA.CO/GSO 2528:2024) is strict about words like "
+            "SFDA's claims rule (GSO 2528:2024) is strict about words like "
             '"treats", "heals" or "anti-inflammatory" on labels and listings.'
         )
     hit = "One such word can mean re-labelling." if segment == "secondary_brand" else "One such word can get a shipment held."
