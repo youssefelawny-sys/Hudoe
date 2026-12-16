@@ -58,7 +58,7 @@ def _ask(brand: str) -> str:
 def _claims(company: str, brand: str, detail: str, segment: str) -> tuple[str, str]:
     if detail:
         risk = (
-            f'One line on the listing, "{detail}", is the kind of wording SFDA\'s claims rule '
+            f'One line on your site, "{detail}", is the kind of wording SFDA\'s claims rule '
             "(GSO 2528:2024) treats as medical, not cosmetic."
         )
     else:
