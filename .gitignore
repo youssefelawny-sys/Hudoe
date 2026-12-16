@@ -6,3 +6,4 @@ outreach/send_log.csv
 outreach/outbox_preview.md
 outreach/*.csv.tmp
 __pycache__/
+outreach/teardowns/
