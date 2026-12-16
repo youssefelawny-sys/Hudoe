@@ -26,8 +26,9 @@ BANNED_WORDS = [
 ]
 
 OFFER = (
-    "I'm building Fern, a tool that checks cosmetics labels before they ship. "
-    "To test it, I'm doing free 1-page checks on 3–5 SKUs. No sales pitch."
+    "I used to work at ZATCA on FASAH, and I'm now building Fern, a tool that checks "
+    "cosmetics labels before they ship. To test it, I'm doing free 1-page checks on "
+    "3–5 SKUs. No sales pitch."
 )
 
 
@@ -85,7 +86,8 @@ def _ghad(company: str, brand: str, detail: str, segment: str) -> tuple[str, str
     if segment == "channel_partner":
         body = [
             f"I saw that {company} handles SFDA registration for cosmetics clients.",
-            "I'm building Fern, a tool that checks cosmetics labels, claims and GHAD details "
+            "I used to work at ZATCA on FASAH, and I'm now building Fern, a tool that checks "
+            "cosmetics labels, claims and GHAD details "
             "before a shipment, so problems show up before SFDA finds them.",
             "To test it, I'd like to run a free 1-page check on 3–5 SKUs from one of your "
             "clients. No sales pitch, and the result is yours to share with them.",
@@ -95,7 +97,7 @@ def _ghad(company: str, brand: str, detail: str, segment: str) -> tuple[str, str
     scope = f" ({detail})" if detail else ""
     risk = (
         f"Keeping GHAD listings, labels and certificates up to date across many SKUs{scope} "
-        "is hard to do in spreadsheets. One old label can hold a shipment at FASEH."
+        "is hard to do in spreadsheets. One old label can hold a shipment at FASAH."
     )
     body = [_opener(segment, company, brand), risk, OFFER, _ask(brand)]
     return f"Quick question about {brand} in Saudi Arabia", "\n\n".join(body)

@@ -10,7 +10,7 @@ Skip anyone who replied, bounced, or asked not to be contacted. Stop after Day 9
 ```text
 Hi {first_name},
 
-Just checking you saw my note. The free 1-page label check for {brand} is still open.
+Just checking you saw my note. I used to work at ZATCA on FASAH, so I've seen how small label issues hold shipments. The free 1-page label check for {brand} is still open.
 
 Reply "yes" and I'll ask which 3–5 SKUs to look at.
 
