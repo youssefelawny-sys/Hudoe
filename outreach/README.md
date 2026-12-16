@@ -5,7 +5,7 @@ Plain-text cold outreach for the free "Fern Pre-GHAD Risk Teardown". Python 3.9+
 | File | Purpose |
 |---|---|
 | `leads.csv` | Lead list. `status`: research (needs a contact/check) / new / approved / sent / replied / do_not_contact / bounced / sample |
-| `email_generator.py` | Builds each email (50–100 words, lint for hype words/HTML) |
+| `email_generator.py` | Builds each email (50–110 words, lint for hype words/HTML) |
 | `mailer.py` | Dry-run by default; Gmail SMTP sending behind confirmations and caps |
 | `followup_templates.md` | Day 4 and Day 9 follow-ups |
 

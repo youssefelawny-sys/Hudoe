@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 
 BODY_MIN_WORDS = 50
-BODY_MAX_WORDS = 100
+BODY_MAX_WORDS = 110
 NAME_PLACEHOLDER = "[My Name]"
 SIGNATURE = "Best,\n{name}\nFern — SFDA Cosmetics Compliance"
 
